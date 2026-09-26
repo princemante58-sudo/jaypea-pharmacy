@@ -1,0 +1,1 @@
+﻿ALTER TABLE prescriptions ADD COLUMN IF NOT EXISTS drug_name VARCHAR(255);
