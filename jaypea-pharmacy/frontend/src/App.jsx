@@ -1,6 +1,9 @@
-﻿import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+﻿import { useEffect, useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import api from './services/api';
 import Login from './pages/Login';
+import Setup from './pages/Setup';
 import BossDashboard from './pages/BossDashboard';
 import WorkerDashboard from './pages/WorkerDashboard';
 import Medicines from './pages/Medicines';
@@ -23,10 +26,11 @@ function ProtectedRoute({ children, allowedRoles }) {
   return children;
 }
 
-function AppRoutes() {
+function AppRoutes({ needsSetup }) {
   return (
     <Routes>
-      <Route path="/login" element={<Login />} />
+      <Route path="/setup" element={<Setup />} />
+      <Route path="/login" element={needsSetup ? <Navigate to="/setup" replace /> : <Login />} />
       <Route path="/boss" element={
         <ProtectedRoute allowedRoles={['BOSS']}><BossDashboard /></ProtectedRoute>
       } />
@@ -69,16 +73,30 @@ function AppRoutes() {
       <Route path="/prescriptions" element={
         <ProtectedRoute allowedRoles={['BOSS', 'WORKER']}><Prescriptions /></ProtectedRoute>
       } />
-      <Route path="*" element={<Navigate to="/login" replace />} />
+      <Route path="*" element={<Navigate to={needsSetup ? '/setup' : '/login'} replace />} />
     </Routes>
   );
 }
 
 export default function App() {
+  const [needsSetup, setNeedsSetup] = useState(false);
+  const [checked, setChecked] = useState(false);
+
+  useEffect(() => {
+    api.get('/setup/status')
+      .then((res) => setNeedsSetup(!!res.data.needsSetup))
+      .catch(() => setNeedsSetup(false))
+      .finally(() => setChecked(true));
+  }, []);
+
+  if (!checked) {
+    return <div style={{ minHeight: '100vh', background: 'var(--dark-bg)' }} />;
+  }
+
   return (
     <BrowserRouter>
       <AuthProvider>
-        <AppRoutes />
+        <AppRoutes needsSetup={needsSetup} />
       </AuthProvider>
     </BrowserRouter>
   );

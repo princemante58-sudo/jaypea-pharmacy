@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { APP_NAME } from '../config';
 
 export default function Login() {
   const [username, setUsername] = useState('');
@@ -24,7 +25,7 @@ export default function Login() {
     <div style={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: '1fr 1fr', background: 'var(--dark-bg)' }}>
       <div style={{ background: 'linear-gradient(135deg, #4338CA 0%, #6D28D9 50%, #7C3AED 100%)', color: 'white', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 56 }}>
         <div>
-          <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em', marginBottom: 20, opacity: 0.85 }}>JAYPEA PHARMACY</div>
+          <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em', marginBottom: 20, opacity: 0.85 }}>{APP_NAME.toUpperCase()}</div>
           <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 34, fontWeight: 600, lineHeight: 1.25, maxWidth: 380 }}>
             Run the whole pharmacy from one place, on any device.
           </h2>
@@ -48,7 +49,7 @@ export default function Login() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
         <div style={{ width: '100%', maxWidth: 380 }}>
           <div style={{ marginBottom: 32 }}>
-            <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em', color: '#7C3AED', marginBottom: 6 }}>JAYPEA PHARMACY</div>
+            <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: 15, letterSpacing: '0.02em', color: '#7C3AED', marginBottom: 6 }}>{APP_NAME.toUpperCase()}</div>
             <h1 style={{ fontFamily: 'var(--font-heading)', fontWeight: 600, fontSize: 28, color: 'white' }}>Sign in</h1>
             <p style={{ color: 'var(--dark-text-muted)', fontSize: 14, marginTop: 6 }}>Enter your details to access the pharmacy system.</p>
           </div>

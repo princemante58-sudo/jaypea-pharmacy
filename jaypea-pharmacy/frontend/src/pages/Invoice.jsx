@@ -1,7 +1,8 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
+import { APP_NAME } from '../config';
 import { ArrowLeft, Printer } from 'lucide-react';
 
 const PAYMENT_LABELS = {
@@ -47,7 +48,7 @@ export default function Invoice() {
             <div className="invoice-header" style={{ borderBottom: '2px solid #111827' }}>
               <div>
                 <div style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: 22, color: '#111827' }}>
-                  {settings?.pharmacy_name || 'JAYPEA PHARMACY'}
+                  {settings?.pharmacy_name || APP_NAME}
                 </div>
                 <div style={{ fontSize: 13, color: '#6B7280', marginTop: 4, lineHeight: 1.6 }}>
                   {settings?.address || ''}<br />
@@ -91,7 +92,7 @@ export default function Invoice() {
             </div>
 
             <div className="invoice-footer" style={{ color: '#6B7280' }}>
-              {settings?.invoice_footer || 'Thank you for choosing JAYPEA PHARMACY.'}<br />
+              {settings?.invoice_footer || 'Thank you for your purchase.'}<br />
               {settings?.receipt_footer || 'Get well soon!'}
             </div>
           </div>
