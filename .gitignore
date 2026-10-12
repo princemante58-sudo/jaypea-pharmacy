@@ -2,8 +2,8 @@
 .env
 *.log
 dist/
-backend-offline/data/
-backend-offline/public/
-backend-offline/*.exe
-backend-offline/node_sqlite3.node
+**/backend-offline/data/
+**/backend-offline/public/
+**/backend-offline/*.exe
+**/backend-offline/node_sqlite3.node
 jaypea-test-data/
